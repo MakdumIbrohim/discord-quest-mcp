@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "discord-quest": {
+      "command": "node",
+      "args": [
+        "/home/makdumibrohim/Projects/Coba-Coba/discord-quest-mcp/build/index.js"
+      ]
+    }
+  }
+}

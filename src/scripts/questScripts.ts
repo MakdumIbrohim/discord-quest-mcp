@@ -167,7 +167,10 @@ export const FAST_FORWARD_VIDEOS_SCRIPT = `
 
             if (claimFn) {
                 try {
-                    await claimFn(q.id, 0, 11);
+                    await Promise.race([
+                        claimFn(q.id, 0, 11),
+                        new Promise((_, reject) => setTimeout(() => reject(new Error("claim timeout")), 3000))
+                    ]);
                 } catch(e) {}
             }
 

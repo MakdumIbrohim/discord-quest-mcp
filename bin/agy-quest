@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# agy-quest: Dedicated Discord Quest Automation Profile for Antigravity CLI
+# ==============================================================================
+
+PROJECT_DIR="/home/makdumibrohim/Projects/Coba-Coba/discord-quest-mcp"
+
+# Pindah ke direktori discord-quest-mcp agar Antigravity memuat .agents dan AGENTS.md
+cd "$PROJECT_DIR" || exit 1
+
+# Cari binary agy
+AGY_BIN="/home/makdumibrohim/.local/bin/agy"
+if [ ! -x "$AGY_BIN" ]; then
+    AGY_BIN="$(command -v agy)"
+fi
+
+if [ -z "$AGY_BIN" ]; then
+    echo "Error: Binary 'agy' tidak ditemukan di PATH!" >&2
+    exit 1
+fi
+
+# Jika dipanggil tanpa argumen, beri prompt awal agar langsung menyapa sebagai agy-quest
+if [ $# -eq 0 ]; then
+    exec "$AGY_BIN" --prompt-interactive "Halo agy-quest! Siap bertugas mengelola Discord Quest hari ini."
+else
+    exec "$AGY_BIN" "$@"
+fi

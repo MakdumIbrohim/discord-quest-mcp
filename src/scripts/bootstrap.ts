@@ -19,7 +19,7 @@ for (const i in wpRequire.c) {
                 if (name === "RunningGameStore") rgs = t;
                 if (name === "QuestStore") questsStore = t;
             }
-            if (t.get && t.post && !api) api = t;
+            if (typeof t.get === "function" && typeof t.post === "function" && typeof t.put === "function" && typeof t.del === "function" && !t.getName && !api) api = t;
         } catch(e) {}
     }
     for (const k in m) {

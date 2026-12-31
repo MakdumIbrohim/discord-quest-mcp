@@ -34,7 +34,7 @@ export class CdpClient {
     const ws = new WebSocket(target.webSocketDebuggerUrl);
 
     return new Promise((resolve, reject) => {
-      const id = Date.now();
+      const id = Math.floor(Math.random() * 1_000_000) + 1;
       ws.on("open", () => {
         const msg = {
           id,
